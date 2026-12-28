@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acercándonos al Rey - Música y Reflexión</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="contenedor-blog">
+    <h1>Música, canto y más...</h1>
+
+    <!-- BARRA DE NAVEGACIÓN (Se ocultará si está dentro del modal) -->
+    <nav class="navbar" id="navbar-articulo">
+        <button class="menu-toggle" id="mobile-menu" aria-label="Abrir menú">
+            ☰
+        </button>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="../hub-evangelio.html" class="btn-evangelio-nav">El Evangelio</a></li>
+            <li><a href="../acerca.html">Acerca de</a></li>
+            <li><a href="../testimonios.html">Testimonios</a></li>
+        </ul>
+    </nav>
+
+    <!-- CONTROLES DE ACCESIBILIDAD -->
+    <div class="controles-letra">
+        <div class="grupo-control">
+            <span>Tamaño:</span>
+            <button id="btn-aumentar" class="btn-acc" title="Aumentar letra">A+</button>
+            <button id="btn-disminuir" class="btn-acc" title="Disminuir letra">A-</button>
+        </div>
+        <div class="grupo-control">
+            <span>Tema:</span>
+            <button class="btn-acc btn-tema" data-tema="claro" title="Tema Claro">☀️</button>
+            <button class="btn-acc btn-tema" data-tema="sepia" title="Tema Sepia">📜</button>
+            <button class="btn-acc btn-tema" data-tema="oscuro" title="Tema Oscuro">🌙</button>
+        </div>        
+    </div>
+
+    <!-- Título del Artículo -->
+    <div class="entrada" style="border-bottom: none; padding-bottom: 0;">
+        <h2>Acercándonos al Rey</h2>
+    </div>
+
+    <!-- Reproductor de Audio (Opcional) -->
+    <div class="audio-container oculto" id="zona-audio" style="margin-bottom: 20px;">
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <button id="btn-play-audio" class="btn-compartir" style="background-color: #1a73e8; display: flex; align-items: center; gap: 8px;">
+                🎧 Escuchar este artículo
+            </button>
+            <button id="btn-rewind" class="btn-compartir" style="background-color: #6c757d; display: none;" title="Retroceder 10s">
+                ⏪ 10s
+            </button>
+        </div>
+        <audio id="mi-audio" style="display: none;">
+            <source id="fuente-audio" src="https://archive.org/download/significado-navidad/acercandonos-al-rey.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Aquí va el texto del artículo -->
+    <div id="articulo" class="entrada">
+        <p><strong>Acercándonos al Rey</strong></p>
+        <p>A veces, al llegar al final de un año, miramos hacia atrás y vemos muchas preguntas sin respuesta. Hubo decisiones que no salieron como esperábamos, relaciones que se tensaron, planes que se truncaron. Y aunque no todo fue caos, sí hubo momentos en que las piezas no encajaron y el control se nos escapó de las manos.</p>
+        <p>Pero la letra de "Gracia Sublime" nos lanza una verdad que cambia la perspectiva: "Pusiste en orden todo el caos". No dice que el caos no exista, No niega que el caos exista; nos recuerda que hay Alguien capaz de transformarlo.</p>
+        <p>La canción habla del "Rey de gloria, el Rey de majestad", pero también dice que "conmueve el mundo con su estruendo" y que "nos asombra con maravillas". Es un contraste hermoso: un Rey tan grande que gobierna con justicia, pero tan cercano que se conmueve por nosotros.</p>
+        <p>No estamos hablando de un dios lejano e indiferente. Hablamos de un Rey que, a pesar de su majestad, nos permite acercarnos. Y cuando lo hacemos, descubrimos que ese acercamiento trae beneficios: su paz, su orden, su presencia.</p>
+        <figure class="imagen-articulo"><img src="../img/orando.webp" alt="Orando" loading="lazy" decoding="async"></figure>
+        <p>De extraños a hijos</p>
+        <p>La letra va más allá: "Nos adoptaste como tus hijos". Ahí está la transformación más grande: no sólo ordena nuestro caos, nos da una nueva identidad. Ya no somos extraños; somos hijos. Y ser hijos lo cambia todo: tenemos acceso al Rey, una herencia que nos espera y un futuro en sus manos.</p>
+        <p>El coro lo resume: "Gracia sublime es, perfecto es tu amor. Tomaste mi lugar, cargaste tú mi cruz". Esa gracia es la raíz de todo lo que hemos dicho. No es un premio por portarnos bien; es un regalo que recibimos por fe.</p>
+        <p><strong>Para el nuevo año</strong></p>
+        <p>Si estás a punto de cerrar un año con el corazón cansado, esta canción te invita a confiar. No se trata de tener todas las respuestas, sino de saber en quién confiar. El Rey que venció la muerte no promete que todo quedará bajo tu control, pero sí promete caminar con nosotros. Seguirán existiendo situaciones fuera de nuestro alcance, pero con Él de nuestro lado, iremos hacia adelante.</p>
+        <figure class="imagen-articulo"><img src="../img/sentada_piso.webp" alt="Sentada" loading="lazy" decoding="async"></figure>
+        <p>"Digno es el Cordero de Dios. Digno es el Rey que la muerte venció". Amén.</p>
+    </div>
+
+    <!-- Botón de Compartir -->
+    <button class="btn-compartir" id="btn-compartir-articulo">➦ Compartir este artículo</button>
+
+</div>
+
+<footer>
+    <p class="frase">"Cantad a Jehová cántico nuevo; cantad a Jehová, toda la tierra. Cantad a Jehová, bendecid su nombre; anunciad de día en día su salvación."</p>
+    <p class="cita">Salmo 96:1-2</p>
+</footer>
+
+<script>
+// LÓGICA PARA OCULTAR EL MENÚ SI ESTAMOS EN EL MODAL
+// Si la página está dentro de un iframe (window.self !== window.top), ocultamos el menú.
+if (window.self !== window.top) {
+    document.getElementById('navbar-articulo').style.display = 'none';
+}
+
+// Lógica para el Menú Hamburguesa (solo se ejecutará visible o no)
+const menuToggle = document.getElementById('mobile-menu');
+const navLinks = document.getElementById('nav-links');
+if(menuToggle) {
+    menuToggle.addEventListener('click', function() {
+        navLinks.classList.toggle('active');
+    });
+}
+
+// Lógica para el tamaño de la fuente
+let tamanoActual = 100; 
+const tamanoGuardado = localStorage.getItem('tamanoFuente');
+if (tamanoGuardado) {
+    tamanoActual = parseInt(tamanoGuardado);
+    document.body.style.fontSize = `${tamanoActual}%`;
+}
+document.getElementById('btn-aumentar').addEventListener('click', () => {
+    if (tamanoActual < 150) { tamanoActual += 10; document.body.style.fontSize = `${tamanoActual}%`; localStorage.setItem('tamanoFuente', tamanoActual); }
+});
+document.getElementById('btn-disminuir').addEventListener('click', () => {
+    if (tamanoActual > 80) { tamanoActual -= 10; document.body.style.fontSize = `${tamanoActual}%`; localStorage.setItem('tamanoFuente', tamanoActual); }
+});
+
+// Lógica para los temas
+const botonesTema = document.querySelectorAll('.btn-tema');
+const temaGuardado = localStorage.getItem('temaColor');
+if (temaGuardado && temaGuardado !== 'claro') { document.body.classList.add(`tema-${temaGuardado}`); }
+botonesTema.forEach(boton => {
+    boton.addEventListener('click', function() {
+        const tema = this.getAttribute('data-tema');
+        document.body.classList.remove('tema-oscuro', 'tema-sepia');
+        if (tema !== 'claro') { document.body.classList.add(`tema-${tema}`); }
+        localStorage.setItem('temaColor', tema);
+    });
+});
+
+// Lógica para compartir el artículo
+document.getElementById('btn-compartir-articulo').addEventListener('click', function() {
+    const url = window.location.href; 
+    const titulo = document.title.replace(" - Música y Reflexión", ""); 
+    const mensaje = `Te comparto este artículo: ${titulo}\n\nLéelo aquí: ${url}`;
+    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(mensaje)}`, '_blank');
+});
+
+// Lógica para verificar si el audio existe antes de mostrarlo
+const btnAudio = document.getElementById('btn-play-audio');
+const miAudio = document.getElementById('mi-audio');
+const fuenteAudio = document.getElementById('fuente-audio');
+const urlAudio = fuenteAudio.getAttribute('src');
+
+if (urlAudio && urlAudio.trim() !== '') {
+    fetch(urlAudio, { method: 'HEAD' })
+        .then(response => {
+            if (response.ok) {
+                document.getElementById('zona-audio').classList.remove('oculto');
+                const btnRewind = document.getElementById('btn-rewind');
+
+                btnAudio.addEventListener('click', function() {
+                    if (miAudio.paused) {
+                        miAudio.play();
+                        this.innerHTML = '⏸ Pausar audio';
+                        btnRewind.style.display = 'inline-block'; 
+                    } else {
+                        miAudio.pause();
+                        this.innerHTML = '🎧 Escuchar este artículo';
+                    }
+                });
+
+                btnRewind.addEventListener('click', function() {
+                    miAudio.currentTime -= 10; 
+                });
+
+                miAudio.addEventListener('ended', function() {
+                    btnAudio.innerHTML = '🎧 Escuchar este artículo';
+                    btnRewind.style.display = 'none'; 
+                });
+
+            } else {
+                document.getElementById('zona-audio').classList.add('oculto');
+            }
+        })
+        .catch(error => {
+            document.getElementById('zona-audio').classList.add('oculto');
+        });
+} else {
+    document.getElementById('zona-audio').classList.add('oculto');
+}
+</script>
+<script data-goatcounter="https://musicayreflexion.goatcounter.com/count"
+        data-goatcounter-settings='{"allow_frame": true}'
+        async src="//gc.zgo.at/count.js">
+</script>
+</body>
+</html>

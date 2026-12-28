@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acercándonos al Rey</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="contenedor-blog">
+    <div class="hub-container">
+        <!-- <h1 class="hub-titulo">Acercándonos al Rey</h1>-->
+        
+        <p class="hub-intro">Haz clic en el botón</p>
+        
+        <!-- Aquí el generador inyectará los botones -->
+        <div class="hub-opciones">
+            <a href="./acercandonos-al-rey.html" class="hub-btn">Acercándonos al Rey</a>
+            
+        </div>
+    </div>
+</div>
+
+<!-- Script para heredar el tema (claro/sepia/oscuro) de la página principal -->
+<script>
+    const temaGuardado = localStorage.getItem('temaColor');
+    if (temaGuardado && temaGuardado !== 'claro') {
+        document.body.classList.add(`tema-${temaGuardado}`);
+    }
+</script>
+
+</body>
+</html>
