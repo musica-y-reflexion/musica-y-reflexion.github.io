@@ -593,3 +593,37 @@ footer .cita {
 .imagen-articulo img:hover {
   transform: scale(1.03);
 }
+
+/* =========================================
+   REFERENCIAS BÍBLICAS (Artículos)
+   ========================================= */
+.referencias-biblicas {
+  background-color: var(--letra-fondo);
+  border-left: 4px solid var(--letra-borde);
+  padding: 15px;
+  margin-top: 20px;
+  border-radius: 0 5px 5px 0;
+  color: var(--letra-texto);
+  font-family: 'Georgia', serif;
+  font-size: 1em;
+  line-height: 1.6;
+}
+
+.referencias-titulo {
+  font-size: 1.05rem;
+  color: var(--letra-borde);
+  margin: 0 0 10px 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-weight: bold;
+}
+
+.referencias-lista {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.referencias-lista li {
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
