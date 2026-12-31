@@ -122,7 +122,7 @@ botonesTema.forEach(boton => {
 document.getElementById('btn-compartir-articulo').addEventListener('click', function() {
     const url = window.location.href; 
     const titulo = document.title.replace(" - Música y Reflexión", ""); 
-    const mensaje = `Te comparto este artículo: ${titulo}\n\nLéelo aquí: ${url}`;
+    const mensaje = `Te comparto este artículo: ${titulo}\n\nLéelo o escúchalo aquí: ${url}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(mensaje)}`, '_blank');
 });
 
